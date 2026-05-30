@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SK Bakery</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#fff8f0;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            width:100%;
+            padding:18px 60px;
+
+            background:#2d1b14;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            position:sticky;
+            top:0;
+
+            z-index:1000;
+        }
+
+        .logo{
+
+            color:#ffcc80;
+            font-size:40px;
+            font-weight:bold;
+        }
+
+        .nav-links{
+
+            display:flex;
+            gap:30px;
+            align-items:center;
+        }
+
+        .nav-links a{
+
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+
+            color:#ffcc80;
+        }
+
+        .login-btn{
+
+            padding:12px 25px;
+
+            border:none;
+            border-radius:35px;
+
+            background:#ffb74d;
+
+            font-size:16px;
+            font-weight:bold;
+
+            cursor:pointer;
+        }
+
+        /* HERO */
+
+        .hero{
+
+            width:100%;
+            height:90vh;
+
+            background:
+                    linear-gradient(rgba(0,0,0,0.5),
+                    rgba(0,0,0,0.5)),
+
+                    url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1600');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+
+            color:white;
+            text-align:center;
+        }
+
+        .hero h1{
+
+            font-size:80px;
+        }
+
+        .hero p{
+
+            margin-top:20px;
+            font-size:28px;
+        }
+
+        .hero button{
+
+            margin-top:35px;
+
+            padding:18px 40px;
+
+            border:none;
+            border-radius:40px;
+
+            background:#ffb74d;
+
+            font-size:20px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .hero button:hover{
+
+            transform:scale(1.05);
+        }
+
+        /* SECTION */
+
+        .section-title{
+
+            text-align:center;
+            margin-top:70px;
+
+            font-size:55px;
+            color:#4e342e;
+        }
+
+        /* PRODUCTS */
+
+        .products{
+
+            width:90%;
+            margin:auto;
+
+            padding:60px 0;
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(300px,1fr));
+
+            gap:40px;
+        }
+
+        .card{
+
+            background:white;
+
+            border-radius:25px;
+
+            overflow:hidden;
+
+            box-shadow:
+                    0 10px 25px rgba(0,0,0,0.15);
+
+            transition:0.4s;
+        }
+
+        .card:hover{
+
+            transform:translateY(-10px);
+        }
+
+        .card img{
+
+            width:100%;
+            height:280px;
+            object-fit:cover;
+        }
+
+        .details{
+
+            padding:25px;
+        }
+
+        .title{
+
+            font-size:28px;
+            font-weight:bold;
+
+            color:#3e2723;
+        }
+
+        .desc{
+
+            margin-top:12px;
+            line-height:26px;
+
+            color:gray;
+        }
+
+        .price{
+
+            margin-top:15px;
+
+            font-size:32px;
+            font-weight:bold;
+
+            color:#d84315;
+        }
+
+        .btn{
+
+            width:100%;
+
+            margin-top:20px;
+
+            padding:16px;
+
+            border:none;
+            border-radius:40px;
+
+            background:#ffb74d;
+
+            font-size:18px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            background:#ffa726;
+        }
+
+        /* CART */
+
+        .cart-section{
+
+            width:90%;
+            margin:50px auto;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:25px;
+
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .cart-section h1{
+
+            color:#3e2723;
+        }
+
+        .cart-item{
+
+            margin-top:20px;
+
+            background:#fff3e0;
+
+            padding:15px;
+
+            border-radius:15px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .checkout-btn{
+
+            width:100%;
+
+            margin-top:30px;
+
+            padding:18px;
+
+            border:none;
+            border-radius:40px;
+
+            background:#43a047;
+
+            color:white;
+
+            font-size:22px;
+            font-weight:bold;
+
+            cursor:pointer;
+        }
+
+        /* CONTACT */
+
+        .contact{
+
+            width:100%;
+
+            padding:90px 10%;
+
+            background:#efebe9;
+
+            text-align:center;
+        }
+
+        .contact h2{
+
+            font-size:55px;
+
+            color:#4e342e;
+        }
+
+        .contact p{
+
+            margin-top:25px;
+
+            font-size:24px;
+
+            line-height:45px;
+
+            color:#5d4037;
+        }
+
+        /* FOOTER */
+
+        .footer{
+
+            background:#2d1b14;
+
+            color:#ffcc80;
+
+            text-align:center;
+
+            padding:30px;
+
+            font-size:20px;
+        }
+
+        /* LOGIN */
+
+        .popup{
+
+            width:100%;
+            height:100vh;
+
+            background:rgba(0,0,0,0.5);
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            display:none;
+
+            justify-content:center;
+            align-items:center;
+
+            z-index:3000;
+        }
+
+        .popup-box{
+
+            width:420px;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:25px;
+
+            text-align:center;
+        }
+
+        .popup-box h2{
+
+            color:#3e2723;
+            margin-bottom:20px;
+        }
+
+        .popup-box input{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-top:15px;
+
+            border-radius:10px;
+
+            border:1px solid gray;
+
+            font-size:16px;
+        }
+
+        .popup-box button{
+
+            width:100%;
+
+            margin-top:20px;
+
+            padding:15px;
+
+            border:none;
+            border-radius:35px;
+
+            background:#ffb74d;
+
+            font-size:18px;
+            font-weight:bold;
+
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        🍰 SK Bakery
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#">Home</a>
+
+        <a href="#products">
+            Products
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+        <button class="login-btn"
+                onclick="openLogin()">
+
+            Login
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <h1>
+        Fresh Bakery & Cakes
+    </h1>
+
+    <p>
+        Premium Cakes • Donuts • Cookies • Sweets
+    </p>
+
+    <button onclick="scrollProducts()">
+
+        Order Now
+
+    </button>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<h1 class="section-title"
+    id="products">
+
+    Trending Products
+
+</h1>
+
+<div class="products">
+
+    <!-- PRODUCT 1 -->
+
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800">
+
+        <div class="details">
+
+            <div class="title">
+                Chocolate Cake
+            </div>
+
+            <div class="desc">
+
+                Rich chocolate layered premium cake.
+
+            </div>
+
+            <div class="price">
+
+                ₹599
+
+            </div>
+
+            <button class="btn"
+                    onclick="buyNow('Chocolate Cake',599)">
+
+                Buy Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCT 2 -->
+
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=800">
+
+        <div class="details">
+
+            <div class="title">
+                Donuts Combo
+            </div>
+
+            <div class="desc">
+
+                Soft delicious chocolate donuts.
+
+            </div>
+
+            <div class="price">
+
+                ₹299
+
+            </div>
+
+            <button class="btn"
+                    onclick="buyNow('Donuts Combo',299)">
+
+                Buy Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCT 3 -->
+
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800">
+
+        <div class="details">
+
+            <div class="title">
+                Fresh Bread
+            </div>
+
+            <div class="desc">
+
+                Healthy soft baked bread every morning.
+
+            </div>
+
+            <div class="price">
+
+                ₹120
+
+            </div>
+
+            <button class="btn"
+                    onclick="buyNow('Fresh Bread',120)">
+
+                Buy Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart-section">
+
+    <h1>
+        🛒 Your Cart
+    </h1>
+
+    <div id="cartItems">
+
+    </div>
+
+    <h2 id="totalPrice"
+        style="margin-top:20px;">
+
+        Total : ₹0
+
+    </h2>
+
+    <button class="checkout-btn"
+            onclick="openPayment()">
+
+        Proceed To Payment
+
+    </button>
+
+</div>
+
+<!-- CONTACT -->
+
+<div class="contact"
+     id="contact">
+
+    <h2>
+        Contact SK Bakery
+    </h2>
+
+    <p>
+
+        📍 Chennai, Tamil Nadu <br><br>
+
+        📞 +91 9876543210 <br><br>
+
+        📧 skbakery@gmail.com
+
+    </p>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    © 2026 SK Bakery | Fresh Taste Everyday 🍰
+
+</div>
+
+<!-- LOGIN POPUP -->
+
+<div class="popup"
+     id="loginPopup">
+
+    <div class="popup-box">
+
+        <h2>
+            Customer Login
+        </h2>
+
+        <input type="text"
+               placeholder="Enter Email">
+
+        <input type="password"
+               placeholder="Enter Password">
+
+        <button onclick="loginSuccess()">
+
+            Login
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PAYMENT POPUP -->
+
+<div class="popup"
+     id="paymentPopup">
+
+    <div class="popup-box">
+
+        <h2>
+            Payment Details
+        </h2>
+
+        <input type="text"
+               placeholder="Card Holder Name">
+
+        <input type="text"
+               placeholder="Card Number">
+
+        <input type="text"
+               placeholder="CVV">
+
+        <button onclick="paymentSuccess()">
+
+            Pay Now
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    let total = 0;
+
+    function scrollProducts(){
+
+        document.getElementById("products")
+            .scrollIntoView({
+                behavior:'smooth'
+            });
+    }
+
+    function buyNow(product,price){
+
+        total += price;
+
+        document.getElementById("totalPrice")
+            .innerHTML = "Total : ₹" + total;
+
+        document.getElementById("cartItems")
+            .innerHTML += `
+
+        <div class="cart-item">
+
+            <h3>${product}</h3>
+
+            <h3>₹${price}</h3>
+
+        </div>
+
+        `;
+
+        alert(product + " Added To Cart ✅");
+    }
+
+    function openLogin(){
+
+        document.getElementById("loginPopup")
+            .style.display = "flex";
+    }
+
+    function loginSuccess(){
+
+        alert("Login Successful ✅");
+
+        document.getElementById("loginPopup")
+            .style.display = "none";
+    }
+
+    function openPayment(){
+
+        document.getElementById("paymentPopup")
+            .style.display = "flex";
+    }
+
+    function paymentSuccess(){
+
+        alert("🎉 Order Placed Successfully");
+
+        document.getElementById("paymentPopup")
+            .style.display = "none";
+    }
+
+</script>
+
+</body>
+
+</html>
